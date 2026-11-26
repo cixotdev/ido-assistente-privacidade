@@ -5,94 +5,280 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Política de Privacidade — I-DO Assistente</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #24292f; max-width: 860px; margin: 40px auto; padding: 0 20px; background: #f6f8fa; }
-    .card { background: #ffffff; border: 1px solid #d0d7de; border-radius: 8px; padding: 36px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    h1 { font-size: 26px; border-bottom: 2px solid #e89a25; padding-bottom: 8px; color: #1f2328; margin-bottom: 12px; }
-    h2 { font-size: 18px; color: #1f2328; margin-top: 24px; margin-bottom: 10px; border-bottom: 1px solid #eaeef2; padding-bottom: 4px; }
-    p, li { font-size: 14.5px; color: #32383f; }
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
-    th, td { border: 1px solid #d0d7de; padding: 10px 12px; text-align: left; }
-    th { background: #f6f8fa; font-weight: 600; }
-    code { background: #afb8c133; padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12.5px; }
-    .badge { background: #e89a25; color: #121417; padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; display: inline-block; }
-    .note { background: #f0f6fc; border-left: 4px solid #0969da; padding: 12px 16px; margin: 16px 0; border-radius: 0 6px 6px 0; font-size: 13.5px; }
-    .footer { margin-top: 32px; font-size: 12px; color: #6e7781; text-align: center; border-top: 1px solid #eaeef2; padding-top: 16px; }
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --border: #d0d7de;
+      --border-soft: #eaeef2;
+      --text: #1f2328;
+      --body: #32383f;
+      --muted: #59636e;
+      --accent: #b86e00;
+      --badge-bg: #e89a25;
+      --badge-ink: #121417;
+      --note-bg: #f0f6fc;
+      --note-border: #0969da;
+      --warn-bg: #fff8c5;
+      --warn-border: #bf8700;
+      --code-bg: rgba(175, 184, 193, 0.25);
+      --table-head: #f6f8fa;
+      --link: #0969da;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --border: #30363d;
+        --border-soft: #21262d;
+        --text: #f0f6fc;
+        --body: #c9d1d9;
+        --muted: #8b949e;
+        --accent: #e89a25;
+        --badge-bg: #e89a25;
+        --badge-ink: #121417;
+        --note-bg: rgba(56, 139, 253, 0.12);
+        --note-border: #58a6ff;
+        --warn-bg: rgba(187, 128, 9, 0.15);
+        --warn-border: #d29922;
+        --code-bg: rgba(110, 118, 129, 0.28);
+        --table-head: #1f242c;
+        --link: #58a6ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--body);
+      background: var(--bg);
+      margin: 0;
+      padding: 28px 16px;
+    }
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.25;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 12px;
+      color: var(--text);
+      margin: 0 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 {
+      font-size: 18px;
+      color: var(--text);
+      margin: 28px 0 10px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 6px;
+    }
+    p, li { font-size: 15px; margin: 0 0 10px; }
+    ul { padding-left: 22px; margin: 0 0 14px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--link); }
+    .meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      display: inline-block;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+    th { background: var(--table-head); color: var(--text); font-weight: 650; }
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      word-break: break-word;
+    }
+    .note, .warn {
+      padding: 12px 16px;
+      margin: 14px 0 18px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+    }
+    .note {
+      background: var(--note-bg);
+      border-left: 4px solid var(--note-border);
+    }
+    .warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+    }
+    .footer {
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 16px;
+    }
+    @media (max-width: 640px) {
+      body { padding: 14px 10px; }
+      .card { padding: 20px 16px; border-radius: 10px; }
+      h2 { font-size: 17px; }
+      p, li { font-size: 14.5px; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Política de Privacidade <span class="badge">I-DO Assistente v1.0.0</span></h1>
-    <p><strong>Desenvolvedor:</strong> João Cardoso &nbsp;|&nbsp; <strong>Domínio de Execução:</strong> painel.idoapp.com.br &nbsp;|&nbsp; <strong>Versão:</strong> 1.0.0 (Manifesto 1.0.0.24)</p>
-    
-    <h2>1. Arquitetura 100% Client-Side (Zero Servidores do Desenvolvedor)</h2>
-    <p>O <strong>I-DO Assistente</strong> opera com arquitetura estritamente no lado do cliente (navegador do operador). O desenvolvedor não possui servidores próprios para recepção ou processamento de dados. Nenhuma informação é transmitida para o desenvolvedor ou terceiros para fins de telemetria, rastreamento analítico ou publicidade.</p>
+  <main class="card">
+    <h1>Política de Privacidade <span class="badge">I-DO Assistente</span></h1>
+    <p class="meta">
+      <strong>Desenvolvedor:</strong> João Cardoso &nbsp;|&nbsp;
+      <strong>Domínio atendido:</strong> <code>painel.idoapp.com.br</code> &nbsp;|&nbsp;
+      <strong>Atualizada em:</strong> 26 de novembro de 2026 &nbsp;|&nbsp;
+      <strong>Escopo:</strong> Versões publicadas (<code>1.0.0.24</code>+) e atualizações subsequentes (<code>1.0.0.27</code>–<code>1.0.0.29</code>)
+    </p>
 
-    <h2>2. Comunicações de Rede</h2>
-    <p>A extensão interage unicamente com os seguintes pontos de rede:</p>
+    <h2>1. Arquitetura, Finalidade e Escopo de Versões</h2>
+    <p>O <strong>I-DO Assistente</strong> é uma extensão de produtividade para operadores do painel corporativo <code>https://painel.idoapp.com.br/*</code>. O processamento da extensão ocorre localmente no navegador do operador.</p>
     <ul>
-      <li><code>painel.idoapp.com.br</code>: Portal corporativo de atendimento onde a extensão atua como ferramenta de produtividade e organização.</li>
-      <li><code>api.giphy.com</code> e <code>api.klipy.com</code>: Provedores públicos consultados estritamente quando o operador pesquisa figurinhas e GIFs. Nenhum dado do cliente, senha, PIN ou mensagem corporativa é enviado a esses serviços.</li>
+      <li><strong>Zero servidores próprios do desenvolvedor:</strong> o desenvolvedor não mantém servidores próprios para receber, armazenar ou processar dados de operadores ou clientes.</li>
+      <li><strong>Sem telemetria ou publicidade:</strong> a extensão não realiza rastreamento analítico, telemetria de uso, venda de dados ou veiculação de anúncios.</li>
+      <li><strong>Independência institucional:</strong> o I-DO Assistente é um projeto independente de João Cardoso e não é apresentado como produto oficial nem afiliado à ATHOS.</li>
+      <li><strong>Distinção entre versões distribuídas e futuras:</strong> a edição anteriormente publicada na Chrome Web Store (série <code>1.0.0.24</code>) já operava com armazenamento local e comunicação com o painel e provedores de mídia no Chromium. Recursos introduzidos a partir da série <code>1.0.0.27</code> em diante — como preferências de aparência vinculadas à conta/empresa, cache de avaliação em IndexedDB da extensão e o pacote dedicado para Firefox desktop — aplicam-se exclusivamente às versões que os implementam quando disponibilizadas aos usuários.</li>
     </ul>
 
-    <h2>3. Dados Armazenados Localmente</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Tipo de Dado</th>
-          <th>Finalidade</th>
-          <th>Armazenamento Local</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Preferências de Interface</strong></td>
-          <td>Manter ativas as opções de Visto, Digitando e Fila 1×</td>
-          <td><code>chrome.storage.local</code></td>
-        </tr>
-        <tr>
-          <td><strong>Grupos Fixados</strong></td>
-          <td>Atalhos de canais internos com badges de mensagens pendentes</td>
-          <td><code>chrome.storage.local</code></td>
-        </tr>
-        <tr>
-          <td><strong>Chaves do I-DO Privado</strong></td>
-          <td>Cifragem e decifragem de mensagens em grupos internos autorizados</td>
-          <td><code>chrome.storage.local</code> segregado por conta</td>
-        </tr>
-        <tr>
-          <td><strong>PIN Local de 4 Dígitos</strong></td>
-          <td>Bloqueio de sessão local da estação de trabalho</td>
-          <td>Hash PBKDF2 local com salt independente</td>
-        </tr>
-        <tr>
-          <td><strong>Caches de Mídia</strong></td>
-          <td>Exibição de figurinhas e restauração local</td>
-          <td><code>IndexedDB</code> no navegador</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="note">
-      <strong>Armazenamento Local e Criptografia em Trânsito:</strong> Os dados locais residem no perfil do navegador no disco local. O módulo I-DO Privado utiliza cifra PBKDF2 e AES-256-GCM para proteger o conteúdo em trânsito pela rede da empresa. Chats com clientes externos são estritamente excluídos da criptografia (fail-closed).
+    <h2>2. Preferências, Dados Locais e Cache de Sessão</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dado</th>
+            <th>Finalidade</th>
+            <th>Local de Armazenamento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Preferências de produtividade, grupos fixados e silenciamento</strong></td>
+            <td>Manter opções de Visto, Digitando, atalhos de grupos internos, emojis recentes e regras de silenciamento por conta.</td>
+            <td><code>chrome.storage.local</code> (com cópias locais espelhadas na aba quando necessárias para aplicar os controles no painel).</td>
+          </tr>
+          <tr>
+            <td><strong>Preferências de aparência e layout (<code>1.0.0.27</code>+)</strong></td>
+            <td>Restaurar o tema selecionado e a opção <em>Melhorar layout das mensagens</em> por operador e empresa.</td>
+            <td><code>localStorage</code> da origem <code>https://painel.idoapp.com.br</code>, sob chave vinculada aos identificadores de operador e empresa da sessão.</td>
+          </tr>
+          <tr>
+            <td><strong>Chaves, regras e verificador de PIN do I-DO Privado</strong></td>
+            <td>Cifrar/decifrar mensagens internas entre colegas e controlar o acesso ao Cofre Seguro na interface.</td>
+            <td><code>chrome.storage.local</code> segregado por conta (<code>account_keys_v2:*</code>, <code>account_rules_v2:*</code>, <code>account_pin_v2:*</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Estado de desbloqueio e política gerenciada opcional</strong></td>
+            <td>Manter o estado da sessão da janela atual e, quando configurado por administrador no Chromium, ler papéis/IDs autorizados da ferramenta Senha do Dia.</td>
+            <td><code>chrome.storage.session</code> e <code>storage.managed</code> (somente Chromium).</td>
+          </tr>
+          <tr>
+            <td><strong>Figurinhas importadas e cópias de mídia</strong></td>
+            <td>Exibir figurinhas locais e permitir exportação/restauração manual de configurações locais.</td>
+            <td><code>IndexedDB</code> local e arquivos exportados manualmente pelo operador.</td>
+          </tr>
+          <tr>
+            <td><strong>Cache de avaliação e insígnias (<code>1.0.0.27</code>+)</strong></td>
+            <td>Exibir no cabeçalho a última nota e as insígnias já apresentadas pelo próprio I-DO no Perfil do operador após recarregar a aba (F5).</td>
+            <td><code>IndexedDB</code> privado do processo da extensão (<code>ido-operator-evaluation</code>), vinculado à aba e à geração da sessão em <code>chrome.storage.session</code>.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
-    <h2>4. Permissões Solicitadas</h2>
+    <h3>2.1. Preferências de Aparência no <code>localStorage</code> do Painel</h3>
+    <p>As escolhas da Central de Aparência (tema escolhido e estado da melhoria de layout) são gravadas exclusivamente no <code>localStorage</code> da origem <code>painel.idoapp.com.br</code> (chave <code>athos.ido.assistente.appearance.v1:...</code>), não em <code>chrome.storage.local</code>. Quando o operador retorna à opção <em>Seguir aparência do I-DO</em> mantendo a melhoria de layout no padrão ativo, a entrada correspondente a essa combinação de operador e empresa é removida. Como o <code>localStorage</code> pertence à origem do site, outros scripts executados na mesma origem podem lê-lo; a extensão grava ali apenas a escolha visual e sua chave de vínculo.</p>
+
+    <h3>2.2. Nota e Insígnias do Operador</h3>
+    <p>A extensão utiliza apenas a avaliação que o próprio I-DO já exibiu na tela de Perfil do operador autenticado, sem realizar consultas automáticas ou em segundo plano. Após confirmar operador e empresa na aba:</p>
     <ul>
-      <li><code>storage</code>: Persistir preferências locais de interface, grupos fixados e chaves locais no próprio computador do operador.</li>
-      <li><code>idle</code>: Detectar inatividade da estação para bloquear preventivamente a sessão do cofre privado.</li>
-      <li><code>https://painel.idoapp.com.br/*</code>: Escopo estrito e delimitado onde a extensão opera. Não executa em nenhum outro site.</li>
+      <li>A última nota conhecida é mantida por no máximo <strong>8 horas</strong>.</li>
+      <li>Os identificadores permitidos de insígnias ficam válidos por até <strong>5 minutos</strong>, limitados ao fim do mesmo dia local.</li>
+      <li>O registro é vinculado à aba, à geração da sessão do navegador e à combinação de operador e empresa.</li>
+      <li>Logout, troca de conta ou troca de empresa invalidam imediatamente a cópia; o fechamento da aba remove o registro; o início de nova sessão do navegador invalida e limpa registros anteriores.</li>
+      <li>Esses dados nunca são incluídos em backups exportados nem enviados ao desenvolvedor ou a terceiros.</li>
     </ul>
 
-    <h2>5. Exclusão e Redefinição de Dados</h2>
-    <p>O operador tem controle total sobre suas informações armazenadas localmente:</p>
+    <h2>3. Cofre Seguro, PIN e Criptografia (I-DO Privado)</h2>
+    <p>O módulo <strong>I-DO Privado</strong> permite cifrar mensagens em grupos internos e conversas diretas entre membros da equipe (com bloqueio <em>fail-closed</em> em atendimentos com clientes externos):</p>
     <ul>
-      <li>Pode acionar a <strong>Redefinição Destrutiva</strong> diretamente pelo Cofre Seguro para apagar imediatamente todas as chaves e regras locais da conta.</li>
-      <li>Pode desinstalar a extensão a qualquer momento pelo gerenciador de extensões do navegador (<code>chrome://extensions</code>), removendo todos os dados associados no perfil do navegador.</li>
+      <li><strong>Criptografia em trânsito:</strong> o texto é cifrado no navegador antes do envio utilizando <code>PBKDF2-HMAC-SHA-256</code> (600.000 iterações no protocolo <code>IDOENC3</code>) e <code>AES-256-GCM</code> com Dados Autenticados Adicionais (AAD) vinculados ao contexto da conversa.</li>
+      <li><strong>Interface isolada e PIN:</strong> o desbloqueio por PIN e o gerenciador de chaves executam em página/iframe da origem da extensão (<code>vault.html</code>). O verificador do PIN é armazenado como hash derivado por PBKDF2 com salt aleatório.</li>
     </ul>
+    <div class="warn">
+      <strong>Limitação importante de proteção em repouso:</strong> o PIN controla o acesso pela interface da extensão, mas <code>chrome.storage.local</code> reside no perfil local do navegador no sistema operacional. O Cofre não garante criptografia em repouso das chaves compartilhadas armazenadas no perfil do navegador contra acesso local ao disco ou perfil do usuário. Não confunda a proteção criptográfica das mensagens em trânsito com a proteção dos dados salvos localmente no navegador.
+    </div>
+
+    <h2>4. Comunicações de Rede (I-DO, GIPHY, KLIPY e Diferenças do Firefox)</h2>
+    <p>A extensão não transmite dados ao desenvolvedor, mas realiza e acompanha comunicações de rede estritamente necessárias às funções do navegador:</p>
+    <ul>
+      <li><strong>Serviços do I-DO (<code>painel.idoapp.com.br</code> e API do painel):</strong> usados normalmente pelo painel para atendimento, conversas internas, leitura, digitação, envio de mensagens/arquivos e reações disparadas pelo próprio operador.</li>
+      <li><strong>GIPHY e KLIPY (somente versões Chromium/Chrome/Opera GX):</strong> quando o operador abre e utiliza a galeria de mídia ou links <code>.gif</code> da GIPHY, o navegador envia requisições aos endpoints de API (<code>api.giphy.com</code> e <code>api.klipy.com</code>) contendo apenas a chave de API configurada pelo usuário, parâmetros técnicos de catálogo e os termos digitados no campo de busca, além de carregar as mídias e prévias a partir dos endereços HTTPS de entrega/CDN retornados pelos provedores (incluindo domínios como <code>media*.giphy.com</code>). A extensão não anexa dados de clientes, atendimentos, mensagens, PIN, senhas, avaliações ou preferências às consultas de catálogo. <strong>Orientação:</strong> nunca insira nomes de clientes ou informações confidenciais nos campos de busca externos.</li>
+      <li><strong>Pacote Firefox (<code>1.0.0.27</code>+):</strong> a edição Firefox preserva a importação local de figurinhas e GIFs, mas mantém <strong>desativadas</strong> a busca externa, as tendências de GIPHY e KLIPY, os downloads externos e as prévias externas por link.</li>
+    </ul>
+
+    <h2>5. Permissões dos Manifestos (Chrome e Firefox)</h2>
+    <ul>
+      <li><code>storage</code>: armazenar localmente preferências, grupos fixados, regras de silenciamento, chaves compartilhadas e verificador de PIN em <code>chrome.storage.local</code> / <code>storage.session</code> (e política corporativa opcional <code>storage.managed_schema</code> no Chrome para Senha do Dia).</li>
+      <li><code>idle</code>: detectar inatividade do computador para bloquear automaticamente a sessão do Cofre Seguro.</li>
+      <li><code>https://painel.idoapp.com.br/*</code>: delimitar exclusivamente o domínio em que os content scripts operam.</li>
+    </ul>
+    <p>No manifesto Gecko do <strong>Firefox desktop</strong> (compatibilidade mínima Firefox 140+; sem suporte a Firefox Android), o campo <code>data_collection_permissions.required</code> declara <code>authenticationInfo</code>, <code>personalCommunications</code> e <code>personallyIdentifyingInfo</code> em razão da operação direta com a autenticação da sessão do I-DO, mensagens/arquivos enviados pelo operador no painel e identificadores de conta/destinatário nas conversas internas.</p>
+
+    <h2>6. Retenção, Backups e Exclusão de Dados</h2>
+    <p>É importante distinguir os diferentes locais onde informações podem existir:</p>
+    <ul>
+      <li><strong>Dados gerenciados pela extensão (<code>chrome.storage.local</code>, <code>storage.session</code> e IndexedDB da extensão):</strong> a <em>Redefinição Destrutiva</em> no Cofre apaga as chaves, regras e verificador de PIN da conta ativa. Desinstalar a extensão remove os dados armazenados nos espaços próprios da extensão no navegador.</li>
+      <li><strong>Preferências na origem do painel (<code>localStorage</code> de <code>painel.idoapp.com.br</code>):</strong> preferências gravadas no <code>localStorage</code> do site — em especial escolhas de aparência — <strong>podem permanecer no navegador após a desinstalação da extensão</strong>. Antes de desinstalar, recomenda-se abrir a Central de Aparência e selecionar <em>Seguir aparência do I-DO</em> (com melhoria de layout ativa) para limpar o registro de aparência, ou limpar os dados do site pelas configurações do navegador. <em>Aviso:</em> limpar os dados de site do painel apaga também outros dados locais do próprio I-DO e pode encerrar sua sessão.</li>
+      <li><strong>Backups exportados manualmente e dados no servidor do I-DO:</strong> arquivos de backup salvos pelo operador no computador e mensagens ou dados mantidos no servidor corporativo do I-DO não são removidos pela desinstalação nem pela redefinição do Cofre.</li>
+    </ul>
+
+    <h2>7. Uso Limitado e Contato</h2>
+    <p>O uso de informações obtidas ou processadas pela extensão restringe-se estritamente ao fornecimento das funcionalidades descritas ao operador, em conformidade com os requisitos de uso limitado da Chrome Web Store (<a href="https://developer.chrome.com/docs/webstore/program-policies/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>, <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener noreferrer">Limited Use</a> e <a href="https://developer.chrome.com/docs/webstore/program-policies/disclosure-requirements" target="_blank" rel="noopener noreferrer">Disclosure Requirements</a>) e com as políticas de transparência do Mozilla Add-ons.</p>
+    <p><strong>Responsável pelo projeto e contato:</strong> João Cardoso — I-DO Assistente (pelos canais de suporte cadastrados nas fichas oficiais das lojas).</p>
 
     <div class="footer">
-      © 2026 João Cardoso — I-DO Assistente v1.0.0
+      © 2026 João Cardoso — I-DO Assistente · Política de Privacidade pública
     </div>
-  </div>
+  </main>
 </body>
 </html>
