@@ -167,8 +167,8 @@
     <p class="meta">
       <strong>Desenvolvedor:</strong> João Cardoso &nbsp;|&nbsp;
       <strong>Domínio atendido:</strong> <code>painel.idoapp.com.br</code> &nbsp;|&nbsp;
-      <strong>Atualizada em:</strong> 26 de novembro de 2026 &nbsp;|&nbsp;
-      <strong>Escopo:</strong> Versões publicadas (<code>1.0.0.24</code>+) e atualizações subsequentes (<code>1.0.0.27</code>–<code>1.0.0.29</code>)
+      <strong>Atualizada em:</strong> 28 de novembro de 2026 &nbsp;|&nbsp;
+      <strong>Escopo:</strong> Série histórica (<code>1.0.0.24</code>–<code>1.0.0.30</code>) e série atual (<code>1.0.0.31</code>+)
     </p>
 
     <h2>1. Arquitetura, Finalidade e Escopo de Versões</h2>
@@ -177,7 +177,8 @@
       <li><strong>Zero servidores próprios do desenvolvedor:</strong> o desenvolvedor não mantém servidores próprios para receber, armazenar ou processar dados de operadores ou clientes.</li>
       <li><strong>Sem telemetria ou publicidade:</strong> a extensão não realiza rastreamento analítico, telemetria de uso, venda de dados ou veiculação de anúncios.</li>
       <li><strong>Independência institucional:</strong> o I-DO Assistente é um projeto independente de João Cardoso e não é apresentado como produto oficial nem afiliado à ATHOS.</li>
-      <li><strong>Distinção entre versões distribuídas e futuras:</strong> a edição anteriormente publicada na Chrome Web Store (série <code>1.0.0.24</code>) já operava com armazenamento local e comunicação com o painel e provedores de mídia no Chromium. Recursos introduzidos a partir da série <code>1.0.0.27</code> em diante — como preferências de aparência vinculadas à conta/empresa, cache de avaliação em IndexedDB da extensão e o pacote dedicado para Firefox desktop — aplicam-se exclusivamente às versões que os implementam quando disponibilizadas aos usuários.</li>
+      <li><strong>Evolução a partir da versão <code>1.0.0.31</code>:</strong> a partir da versão <code>1.0.0.31</code>, a extensão removeu o módulo <em>I-DO Privado / Cofre Seguro</em> (<code>vault.html</code>), a permissão <code>idle</code>, a busca/galeria externa de figurinhas e GIFs (GIPHY e KLIPY) e o banco local de figurinhas em <code>IndexedDB</code>. A extensão passa a utilizar exclusivamente a permissão <code>storage</code> (além do escopo restrito <code>https://painel.idoapp.com.br/*</code>) e a reproduzir mídias inline diretamente pelas URLs autenticadas da própria conversa no I-DO.</li>
+      <li><strong>Transparência sobre a série histórica (<code>1.0.0.24</code>–<code>1.0.0.30</code>):</strong> instalações anteriores ainda em execução das séries <code>1.0.0.24</code>–<code>1.0.0.30</code> continuam descritas nas seções históricas correspondentes abaixo até a atualização para <code>1.0.0.31</code>+.</li>
     </ul>
 
     <h2>2. Preferências, Dados Locais e Cache de Sessão</h2>
@@ -202,24 +203,19 @@
             <td><code>localStorage</code> da origem <code>https://painel.idoapp.com.br</code>, sob chave vinculada aos identificadores de operador e empresa da sessão.</td>
           </tr>
           <tr>
-            <td><strong>Chaves, regras e verificador de PIN do I-DO Privado</strong></td>
-            <td>Cifrar/decifrar mensagens internas entre colegas e controlar o acesso ao Cofre Seguro na interface.</td>
-            <td><code>chrome.storage.local</code> segregado por conta (<code>account_keys_v2:*</code>, <code>account_rules_v2:*</code>, <code>account_pin_v2:*</code>).</td>
-          </tr>
-          <tr>
-            <td><strong>Estado de desbloqueio e política gerenciada opcional</strong></td>
-            <td>Manter o estado da sessão da janela atual e, quando configurado por administrador no Chromium, ler papéis/IDs autorizados da ferramenta Senha do Dia.</td>
-            <td><code>chrome.storage.session</code> e <code>storage.managed</code> (somente Chromium).</td>
-          </tr>
-          <tr>
-            <td><strong>Figurinhas importadas e cópias de mídia</strong></td>
-            <td>Exibir figurinhas locais e permitir exportação/restauração manual de configurações locais.</td>
-            <td><code>IndexedDB</code> local e arquivos exportados manualmente pelo operador.</td>
+            <td><strong>Estado de transição segura e política gerenciada opcional</strong></td>
+            <td>Registrar o aviso único de migração de temas consolidados (<code>1.0.0.31</code>+) e, quando configurado por administrador no Chromium, ler papéis/IDs autorizados da ferramenta Senha do Dia.</td>
+            <td><code>chrome.storage.local</code> / <code>chrome.storage.session</code> e <code>storage.managed</code> (somente Chromium).</td>
           </tr>
           <tr>
             <td><strong>Cache de avaliação e insígnias (<code>1.0.0.27</code>+)</strong></td>
             <td>Exibir no cabeçalho a última nota e as insígnias já apresentadas pelo próprio I-DO no Perfil do operador após recarregar a aba (F5).</td>
             <td><code>IndexedDB</code> privado do processo da extensão (<code>ido-operator-evaluation</code>), vinculado à aba e à geração da sessão em <code>chrome.storage.session</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Chaves e regras legadas (somente versões <code>&lt;= 1.0.0.30</code>)</strong></td>
+            <td>Em versões <code>&lt;= 1.0.0.30</code>, armazenavam o I-DO Privado e figurinhas importadas. Na versão <code>1.0.0.31</code>+, a extensão não coleta novos segredos nem cria figurinhas, mantendo dados legados intactos até que o operador opte pela limpeza explícita no menu.</td>
+            <td><code>chrome.storage.local</code> segregado por conta (<code>account_keys_v2:*</code>, <code>account_rules_v2:*</code>, <code>account_pin_v2:*</code>) e <code>IndexedDB</code> local legados.</td>
           </tr>
         </tbody>
       </table>
@@ -238,36 +234,33 @@
       <li>Esses dados nunca são incluídos em backups exportados nem enviados ao desenvolvedor ou a terceiros.</li>
     </ul>
 
-    <h2>3. Cofre Seguro, PIN e Criptografia (I-DO Privado)</h2>
-    <p>O módulo <strong>I-DO Privado</strong> permite cifrar mensagens em grupos internos e conversas diretas entre membros da equipe (com bloqueio <em>fail-closed</em> em atendimentos com clientes externos):</p>
+    <h2>3. Descontinuação do Cofre Seguro (I-DO Privado) na Série 1.0.0.31+</h2>
+    <p>Na série atual (<code>1.0.0.31</code>+), o módulo <strong>I-DO Privado</strong>, o iframe isolado (<code>vault.html</code>), a geração/importação de chaves e o bloqueio por PIN foram <strong>descontinuados e removidos</strong> para simplificar a superfície operacional e eliminar a permissão <code>idle</code>. Na atualização a partir de versões anteriores (<code>&lt;= 1.0.0.30</code>):</p>
     <ul>
-      <li><strong>Criptografia em trânsito:</strong> o texto é cifrado no navegador antes do envio utilizando <code>PBKDF2-HMAC-SHA-256</code> (600.000 iterações no protocolo <code>IDOENC3</code>) e <code>AES-256-GCM</code> com Dados Autenticados Adicionais (AAD) vinculados ao contexto da conversa.</li>
-      <li><strong>Interface isolada e PIN:</strong> o desbloqueio por PIN e o gerenciador de chaves executam em página/iframe da origem da extensão (<code>vault.html</code>). O verificador do PIN é armazenado como hash derivado por PBKDF2 com salt aleatório.</li>
+      <li><strong>Preservação sem exclusão silenciosa:</strong> eventuais registros legados existentes no navegador não são apagados automaticamente em segundo plano; o operador recebe alerta preventivo caso tente enviar algo enquanto ainda houver configuração legada e pode executar a limpeza explícita pelo menu do Assistente (<em>Limpar dados legados</em>).</li>
+      <li><strong>Versões legadas (<code>&lt;= 1.0.0.30</code>):</strong> enquanto executadas por usuários que ainda não atualizaram, operavam com cifragem local no navegador via <code>PBKDF2-HMAC-SHA-256</code> (600.000 iterações) e <code>AES-256-GCM</code> e armazenavam chaves compartilhadas em <code>chrome.storage.local</code> sem criptografia em repouso pelo sistema operacional.</li>
     </ul>
-    <div class="warn">
-      <strong>Limitação importante de proteção em repouso:</strong> o PIN controla o acesso pela interface da extensão, mas <code>chrome.storage.local</code> reside no perfil local do navegador no sistema operacional. O Cofre não garante criptografia em repouso das chaves compartilhadas armazenadas no perfil do navegador contra acesso local ao disco ou perfil do usuário. Não confunda a proteção criptográfica das mensagens em trânsito com a proteção dos dados salvos localmente no navegador.
-    </div>
 
-    <h2>4. Comunicações de Rede (I-DO, GIPHY, KLIPY e Diferenças do Firefox)</h2>
-    <p>A extensão não transmite dados ao desenvolvedor, mas realiza e acompanha comunicações de rede estritamente necessárias às funções do navegador:</p>
+    <h2>4. Comunicações de Rede (I-DO e Descontinuação de GIPHY/KLIPY)</h2>
+    <p>A extensão não transmite dados ao desenvolvedor, mas acompanha ou realiza comunicações locais estritamente necessárias no contexto do painel:</p>
     <ul>
-      <li><strong>Serviços do I-DO (<code>painel.idoapp.com.br</code> e API do painel):</strong> usados normalmente pelo painel para atendimento, conversas internas, leitura, digitação, envio de mensagens/arquivos e reações disparadas pelo próprio operador.</li>
-      <li><strong>GIPHY e KLIPY (somente versões Chromium/Chrome/Opera GX):</strong> quando o operador abre e utiliza a galeria de mídia ou links <code>.gif</code> da GIPHY, o navegador envia requisições aos endpoints de API (<code>api.giphy.com</code> e <code>api.klipy.com</code>) contendo apenas a chave de API configurada pelo usuário, parâmetros técnicos de catálogo e os termos digitados no campo de busca, além de carregar as mídias e prévias a partir dos endereços HTTPS de entrega/CDN retornados pelos provedores (incluindo domínios como <code>media*.giphy.com</code>). A extensão não anexa dados de clientes, atendimentos, mensagens, PIN, senhas, avaliações ou preferências às consultas de catálogo. <strong>Orientação:</strong> nunca insira nomes de clientes ou informações confidenciais nos campos de busca externos.</li>
-      <li><strong>Pacote Firefox (<code>1.0.0.27</code>+):</strong> a edição Firefox preserva a importação local de figurinhas e GIFs, mas mantém <strong>desativadas</strong> a busca externa, as tendências de GIPHY e KLIPY, os downloads externos e as prévias externas por link.</li>
+      <li><strong>Serviços do I-DO (<code>painel.idoapp.com.br</code> e API do painel):</strong> usados normalmente pelo painel para atendimento, conversas internas, leitura, digitação, envio de mensagens/arquivos, reações disparadas pelo operador e reprodução inline de GIFs e vídeos já presentes na conversa autenticado na sessão do usuário (<code>/files/:id/url</code>, <code>/team/files/:id/url</code> e rotas equivalentes).</li>
+      <li><strong>GIPHY e KLIPY removidos na versão <code>1.0.0.31</code>+:</strong> a partir da versão <code>1.0.0.31</code>, a extensão <strong>não inclui busca nem requisições para <code>api.giphy.com</code> ou <code>api.klipy.com</code></strong>. Links diretos para imagens <code>.gif</code> enviados em conversas do painel podem ser carregados localmente sob demanda no navegador do operador apenas quando presentes na mensagem exibida.</li>
+      <li><strong>Referência histórica (<code>1.0.0.24</code>–<code>1.0.0.30</code> no Chromium):</strong> nas versões legadas da Chrome Web Store, a galeria opcional enviava apenas termos digitados e chave de catálogo para <code>api.giphy.com</code>/<code>api.klipy.com</code> (recurso já ausente no Firefox desde a <code>1.0.0.27</code>).</li>
     </ul>
 
     <h2>5. Permissões dos Manifestos (Chrome e Firefox)</h2>
     <ul>
-      <li><code>storage</code>: armazenar localmente preferências, grupos fixados, regras de silenciamento, chaves compartilhadas e verificador de PIN em <code>chrome.storage.local</code> / <code>storage.session</code> (e política corporativa opcional <code>storage.managed_schema</code> no Chrome para Senha do Dia).</li>
-      <li><code>idle</code>: detectar inatividade do computador para bloquear automaticamente a sessão do Cofre Seguro.</li>
+      <li><code>storage</code>: armazenar localmente preferências, grupos fixados, regras de silenciamento e estado de transição em <code>chrome.storage.local</code> / <code>storage.session</code> (além da política corporativa opcional <code>storage.managed_schema</code> no Chrome para Senha do Dia).</li>
       <li><code>https://painel.idoapp.com.br/*</code>: delimitar exclusivamente o domínio em que os content scripts operam.</li>
+      <li><strong>Permissão <code>idle</code> removida na série <code>1.0.0.31</code>+:</strong> anteriormente utilizada pelo bloqueio automático do Cofre Seguro nas versões <code>&lt;= 1.0.0.30</code>, foi totalmente removida dos manifestos Chrome e Firefox a partir da <code>1.0.0.31</code>.</li>
     </ul>
     <p>No manifesto Gecko do <strong>Firefox desktop</strong> (compatibilidade mínima Firefox 140+; sem suporte a Firefox Android), o campo <code>data_collection_permissions.required</code> declara <code>authenticationInfo</code>, <code>personalCommunications</code> e <code>personallyIdentifyingInfo</code> em razão da operação direta com a autenticação da sessão do I-DO, mensagens/arquivos enviados pelo operador no painel e identificadores de conta/destinatário nas conversas internas.</p>
 
     <h2>6. Retenção, Backups e Exclusão de Dados</h2>
     <p>É importante distinguir os diferentes locais onde informações podem existir:</p>
     <ul>
-      <li><strong>Dados gerenciados pela extensão (<code>chrome.storage.local</code>, <code>storage.session</code> e IndexedDB da extensão):</strong> a <em>Redefinição Destrutiva</em> no Cofre apaga as chaves, regras e verificador de PIN da conta ativa. Desinstalar a extensão remove os dados armazenados nos espaços próprios da extensão no navegador.</li>
+      <li><strong>Dados gerenciados pela extensão (<code>chrome.storage.local</code>, <code>storage.session</code> e IndexedDB da extensão):</strong> a opção <em>Limpar dados legados</em> (disponível quando houver chaves antigas da série <code>&lt;= 1.0.0.30</code>) apaga explicitamente os registros obsoletos de conta, PIN e figurinhas antigas. Desinstalar a extensão remove todos os dados armazenados nos espaços próprios da extensão no navegador.</li>
       <li><strong>Preferências na origem do painel (<code>localStorage</code> de <code>painel.idoapp.com.br</code>):</strong> preferências gravadas no <code>localStorage</code> do site — em especial escolhas de aparência — <strong>podem permanecer no navegador após a desinstalação da extensão</strong>. Antes de desinstalar, recomenda-se abrir a Central de Aparência e selecionar <em>Seguir aparência do I-DO</em> (com melhoria de layout ativa) para limpar o registro de aparência, ou limpar os dados do site pelas configurações do navegador. <em>Aviso:</em> limpar os dados de site do painel apaga também outros dados locais do próprio I-DO e pode encerrar sua sessão.</li>
       <li><strong>Backups exportados manualmente e dados no servidor do I-DO:</strong> arquivos de backup salvos pelo operador no computador e mensagens ou dados mantidos no servidor corporativo do I-DO não são removidos pela desinstalação nem pela redefinição do Cofre.</li>
     </ul>
