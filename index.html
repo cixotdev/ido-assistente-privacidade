@@ -167,8 +167,8 @@
     <p class="meta">
       <strong>Desenvolvedor:</strong> João Cardoso &nbsp;|&nbsp;
       <strong>Domínio atendido:</strong> <code>painel.idoapp.com.br</code> &nbsp;|&nbsp;
-      <strong>Atualizada em:</strong> 28 de novembro de 2026 &nbsp;|&nbsp;
-      <strong>Escopo:</strong> Série histórica (<code>1.0.0.24</code>–<code>1.0.0.30</code>) e série atual (<code>1.0.0.31</code>–<code>1.0.0.33</code>+)
+      <strong>Atualizada em:</strong> 02 de dezembro de 2026 &nbsp;|&nbsp;
+      <strong>Escopo:</strong> Série histórica (<code>1.0.0.24</code>–<code>1.0.0.30</code>) e série atual (<code>1.0.0.31</code>–<code>1.0.0.34</code>+)
     </p>
 
     <h2>1. Arquitetura, Finalidade e Escopo de Versões</h2>
@@ -176,8 +176,8 @@
     <ul>
       <li><strong>Zero servidores próprios do desenvolvedor:</strong> o desenvolvedor não mantém servidores próprios para receber, armazenar ou processar dados de operadores ou clientes.</li>
       <li><strong>Sem telemetria ou publicidade:</strong> a extensão não realiza rastreamento analítico, telemetria de uso, venda de dados ou veiculação de anúncios.</li>
-      <li><strong>Independência institucional:</strong> o I-DO Assistente é um projeto independente de João Cardoso e não é apresentado como produto oficial nem afiliado à ATHOS.</li>
-      <li><strong>Evolução a partir da versão <code>1.0.0.31</code> (mantida em <code>1.0.0.32</code>–<code>1.0.0.33</code>+):</strong> a partir da versão <code>1.0.0.31</code>, a extensão removeu o módulo <em>I-DO Privado / Cofre Seguro</em> (<code>vault.html</code>), a permissão <code>idle</code>, a busca/galeria externa de figurinhas e GIFs (GIPHY e KLIPY) e o banco local de figurinhas em <code>IndexedDB</code>. A extensão utiliza exclusivamente a permissão <code>storage</code> (além do escopo restrito <code>https://painel.idoapp.com.br/*</code>) e reproduz mídias inline diretamente pelas URLs autenticadas da própria conversa no I-DO. As atualizações <code>1.0.0.32</code> e <code>1.0.0.33</code> realizam apenas refinamentos visuais, estruturais de layout e geometria local de interface, sem novas permissões nem nova coleta de dados.</li>
+      <li><strong>Independência institucional:</strong> o I-DO Assistente é um projeto independente de João Cardoso e não é apresentado como produto oficial nem afiliado à ATHOS ou a clubes esportivos.</li>
+      <li><strong>Evolução a partir da versão <code>1.0.0.31</code> (mantida em <code>1.0.0.32</code>–<code>1.0.0.34</code>+):</strong> a partir da versão <code>1.0.0.31</code>, a extensão removeu o módulo <em>I-DO Privado / Cofre Seguro</em> (<code>vault.html</code>), a permissão <code>idle</code>, a busca/galeria externa de figurinhas e GIFs (GIPHY e KLIPY) e o banco local de figurinhas em <code>IndexedDB</code>. A extensão utiliza exclusivamente a permissão <code>storage</code> (além do escopo restrito <code>https://painel.idoapp.com.br/*</code>) e reproduz mídias inline diretamente pelas URLs autenticadas da própria conversa no I-DO. As atualizações <code>1.0.0.32</code>–<code>1.0.0.34</code> realizam apenas refinamentos visuais, estruturais de layout, novos temas escuros e personalização cromática local de interface, sem novas permissões nem nova coleta ou transmissão de dados.</li>
       <li><strong>Transparência sobre a série histórica (<code>1.0.0.24</code>–<code>1.0.0.30</code>):</strong> instalações anteriores ainda em execução das séries <code>1.0.0.24</code>–<code>1.0.0.30</code> continuam descritas nas seções históricas correspondentes abaixo até a atualização para <code>1.0.0.31</code>+.</li>
     </ul>
 
@@ -198,9 +198,9 @@
             <td><code>chrome.storage.local</code> (com cópias locais espelhadas na aba quando necessárias para aplicar os controles no painel).</td>
           </tr>
           <tr>
-            <td><strong>Preferências de aparência e layout (<code>1.0.0.27</code>+)</strong></td>
-            <td>Restaurar o tema selecionado e a opção <em>Melhorar layout das mensagens</em> por operador e empresa.</td>
-            <td><code>localStorage</code> da origem <code>https://painel.idoapp.com.br</code>, sob chave vinculada aos identificadores de operador e empresa da sessão.</td>
+            <td><strong>Preferências de aparência, personalização cromática e layout (<code>1.0.0.27</code>–<code>1.0.0.34</code>+)</strong></td>
+            <td>Restaurar o tema selecionado, personalizações cromáticas locais por tema, preferência de exibição de emblemas decorativos e a opção <em>Melhorar layout das mensagens</em> por operador e empresa.</td>
+            <td><code>localStorage</code> da origem <code>https://painel.idoapp.com.br</code>, sob chave vinculada aos identificadores de operador e empresa da sessão (processamento 100% local, sem envio externo).</td>
           </tr>
           <tr>
             <td><strong>Estado de transição segura e política gerenciada opcional</strong></td>
